@@ -1,0 +1,1419 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.css" rel="stylesheet">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  :root {
+    --game-ui-padding: 0.5rem;
+
+    --blue-800: #123684;
+    --blue-900: #01256E;
+
+    --grey-400: #F7F7F7;
+    --grey-500: #E8E8E8;
+    --grey-600: #A8A8A8;
+    --grey-700: #6A6A6A;
+
+    --green: var(--blue-900);
+    --red: #D5365E;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Press Start 2P', sans-serif;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input, textarea {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+
+  .bolder {
+    font-weight: bolder;
+  }
+
+  /* =============== */
+  /* = Grid System = */
+  /* =============== */
+  .col .row {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+  }
+
+  .row {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+  }
+
+  .row.last {
+    margin-bottom: 0;
+  }
+
+  .col.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .col.flex-right {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+  }
+
+  .row:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  .row .col {
+    float: left;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    padding: 0 0.75rem;
+    min-height: 1px;
+    margin-left: auto;
+    left: auto;
+    right: auto;
+  }
+
+  .row .col-1 { width: 8.3333333333%; }
+  .row .col-2 { width: 16.6666666667%; }
+  .row .col-3 { width: 25%; }
+  .row .col-4 { width: 33.3333333333%; }
+  .row .col-5 { width: 41.6666666667%; }
+  .row .col-6 { width: 50%; }
+  .row .col-7 { width: 58.3333333333%; }
+  .row .col-8 { width: 66.6666666667%; }
+  .row .col-9 { width: 75%; }
+  .row .col-10 { width: 83.3333333333%; }
+  .row .col-11 { width: 91.6666666667%; }
+  .row .col-12 { width: 100%; }
+
+  /*****************************/
+  /** MATERIALIZE RADIO STYLES**/
+  /*****************************/
+  [type="radio"]:not(:checked),
+  [type="radio"]:checked {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [type="radio"]:not(:checked) + span,
+  [type="radio"]:checked + span {
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+    display: inline-block;
+    height: 25px;
+    line-height: 25px;
+    font-size: 0.7rem;
+    transition: .28s ease;
+    user-select: none;
+  }
+
+  [type="radio"] + span:before,
+  [type="radio"] + span:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 4px;
+    width: 16px;
+    height: 16px;
+    z-index: 0;
+    transition: .28s ease;
+  }
+
+  [type="radio"]:not(:checked) + span:before,
+  [type="radio"]:not(:checked) + span:after,
+  [type="radio"]:checked + span:before,
+  [type="radio"]:checked + span:after,
+  [type="radio"].with-gap:checked + span:before,
+  [type="radio"].with-gap:checked + span:after {
+    border-radius: 50%;
+  }
+
+  [type="radio"]:not(:checked) + span:before,
+  [type="radio"]:not(:checked) + span:after {
+    border: 2px solid #5a5a5a;
+  }
+
+  [type="radio"]:not(:checked) + span:after {
+    transform: scale(0);
+  }
+
+  [type="radio"]:checked + span:before {
+    border: 2px solid transparent;
+  }
+
+  [type="radio"]:checked + span:after,
+  [type="radio"].with-gap:checked + span:before,
+  [type="radio"].with-gap:checked + span:after {
+    border: 2px solid var(--green);
+  }
+
+  [type="radio"]:checked + span:after,
+  [type="radio"].with-gap:checked + span:after {
+    background-color: var(--green);
+  }
+
+  [type="radio"]:checked + span:after {
+    transform: scale(1.02);
+  }
+
+  [type="radio"].with-gap:checked + span:after {
+    transform: scale(0.5);
+  }
+
+  .range-field {
+    position: relative;
+  }
+
+  input[type=range],
+  input[type=range] + .thumb {
+    cursor: pointer;
+  }
+
+  input[type=range] {
+    position: relative;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    margin: 15px 0;
+    padding: 0;
+    -webkit-appearance: none;
+  }
+
+  input[type=range]:focus {
+    outline: none;
+  }
+
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 3px;
+    background: #c2c0c2;
+    border: none;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    border: none;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--green);
+    transition: box-shadow .3s;
+    -webkit-appearance: none;
+    background-color: var(--green);
+    margin: -5px 0 0 0;
+  }
+
+  input[type=range]::-moz-range-track {
+    height: 3px;
+    background: #c2c0c2;
+    border: none;
+  }
+
+  input[type=range]::-moz-range-thumb {
+    border: none;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-top: -5px;
+  }
+
+  /* ==================== */
+  /* = Button Overrides = */
+  /* ==================== */
+  .btn {
+    background-color: salmon;
+    border: 1px solid salmon;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 40px;
+    padding: 0 15px;
+    font-size: 16px;
+    outline: none;
+    cursor: pointer;
+    font-weight: 400;
+    transition: all 0.2s;
+  }
+
+  .btn > i, .btn > span {
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    background-color: var(--blue-800);
+    border-color: var(--blue-800);
+    color: white;
+  }
+
+  .btn-primary:focus,
+  .btn-primary:hover {
+    background-color: var(--blue-900);
+    border-color: var(--blue-900);
+  }
+
+  .btn-default {
+    background-color: transparent;
+    border-color: var(--grey-600);
+    color: var(--grey-700);
+  }
+
+  .btn-default:focus,
+  .btn-default:hover {
+    background-color: var(--grey-500);
+  }
+
+  .btn-gold {
+    background-color: #f5b700;
+    border-color: #111111;
+    color: #111111;
+  }
+
+  .btn-gold:focus,
+  .btn-gold:hover {
+    background-color: #ffc824;
+  }
+
+  .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #424242;
+    cursor: pointer;
+    border-color: transparent;
+    background-color: transparent;
+    height: 40px;
+  }
+
+  .btn-secondary i {
+    margin-right: 0.35rem;
+  }
+
+  /* ======================== */
+  /* = Floating Label Input = */
+  /* ======================== */
+  .form-group {
+    position: relative;
+    margin: 0 0 20px 0;
+  }
+
+  .form-text-input {
+    border: 2px solid var(--grey-600);
+    border-radius: 8px;
+    padding: 5px 12px;
+    width: 100%;
+    font-size: 14px;
+    line-height: 26px;
+    height: 40px;
+    outline: none;
+    transition: all 0.1s;
+    background: #fff;
+    color: #111;
+  }
+
+  .form-text-input:not(textarea) {
+    text-overflow: ellipsis;
+  }
+
+  .form-text-input:hover {
+    border-color: var(--grey-700);
+  }
+
+  .form-text-input:focus {
+    border: 3px solid var(--blue-900);
+  }
+
+  .form-group .floating-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 14px;
+    padding: 13px 10px;
+    margin: 0;
+    pointer-events: none;
+    color: var(--grey-600);
+    transition: cubic-bezier(0.65, 0.05, 0.36, 1) 0.2s;
+  }
+
+  .form-text-input:focus + .floating-label,
+  .form-text-input:not([value=""]) + .floating-label {
+    background-color: white;
+    transform: translateY(-8px) translateX(8px);
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .form-text-input:focus + .floating-label {
+    color: var(--blue-900) !important;
+  }
+
+  /* ========================= */
+  /* = Auto hiding scrollbar = */
+  /* ========================= */
+  .scrollbar {
+    overflow-y: auto;
+  }
+
+  .scrollbar::-webkit-scrollbar-track {
+    border-radius: 4px;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+    background-color: var(--grey-400);
+  }
+
+  .scrollbar::-webkit-scrollbar {
+    width: 8px;
+    background-color: var(--grey-400);
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb {
+    cursor: grab;
+    border-radius: 4px;
+    background-color: var(--grey-600);
+  }
+
+  /* =============== */
+  /* = Game UI HUD = */
+  /* =============== */
+  .game-ui {
+    width: 1280px;
+    height: 720px;
+    color: white;
+    font-size: 20px;
+    position: relative;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.85);
+  }
+
+  .panel {
+    text-shadow: none;
+  }
+
+  .game-ui-item {
+    position: absolute;
+  }
+
+  .game-ui-item .label {
+    margin-bottom: 0.4rem;
+    font-size: 12px;
+    color: var(--grey-600);
+  }
+
+  .game-ui-item.distance {
+    left: var(--game-ui-padding);
+    top: var(--game-ui-padding);
+  }
+
+  .game-ui-item.combo {
+    left: 50%;
+    top: var(--game-ui-padding);
+    transform: translateX(-50%);
+    text-align: center;
+  }
+
+  .game-ui-item.score {
+    right: var(--game-ui-padding);
+    top: var(--game-ui-padding);
+    text-align: right;
+  }
+
+  #unsupported-browser-notice {
+    position: absolute;
+    bottom: var(--game-ui-padding);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    opacity: 0.5;
+  }
+
+  /* ========= */
+  /* = Panel = */
+  /* ========= */
+  .panel {
+    background: white;
+    border: 4px solid black;
+    border-radius: 6px;
+    width: 700px;
+    margin: 0;
+    padding: 3rem 1rem 1rem;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8px;
+    color: black;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .panel-title {
+    color: white;
+    font-size: 20px;
+    line-height: 24px;
+    padding: 6px 14px;
+    background-color: var(--blue-900);
+    border: 4px solid black;
+    border-radius: 8px;
+    margin: 0 auto;
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  /* ==================== */
+  /* = Player Name Modal= */
+  /* ==================== */
+  #panel-player-name {
+    width: 620px;
+    text-align: center;
+  }
+
+  .pregame-subtitle {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--grey-700);
+    margin-bottom: 1.4rem;
+  }
+
+  .pregame-error {
+    color: var(--red);
+    font-size: 11px;
+    margin-top: -10px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  /* ====================== */
+  /* = Panel Select Level = */
+  /* ====================== */
+  #panel-select-level {
+    width: 770px;
+    height: 600px;
+  }
+
+  #panel-select-level .select-level-scrollable {
+    max-height: 500px;
+  }
+
+  #panel-select-level .level-item {
+    position: relative;
+    border: 2px solid black;
+    border-radius: 8px;
+    padding: 0.5rem;
+    width: calc(49.2% - 0.5rem);
+    display: inline-block;
+    margin-right: 0.4rem;
+    margin-bottom: 0.8rem;
+    background-color: #ffd6cc;
+    transform: scale(0.975);
+    transition: 0.2s;
+  }
+
+  #panel-select-level .level-item:hover {
+    transform: scale(1);
+  }
+
+  #panel-select-level .level-item-overlay {
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  #level_005 {
+    background-color: rgba(0, 0, 0, 0.7);
+    cursor: not-allowed !important;
+  }
+
+  #level_005::after {
+    content: "Em breve";
+    color: white;
+    font-size: 18px;
+    font-weight: bolder;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: not-allowed !important;
+  }
+
+  #panel-select-level .level-number {
+    color: var(--grey-700);
+  }
+
+  #panel-select-level .level-name {
+    font-size: 13px;
+    line-height: 26px;
+  }
+
+  #panel-select-level .level-thumbnail {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-image: url("assets/img/thumbnails/level_001_santas_backyard.png");
+    background-size: cover;
+    border-radius: 5px;
+  }
+
+  /* ===================== */
+  /* = Panel How to Play = */
+  /* ===================== */
+  #panel-how-to-play {
+    width: 600px;
+    font-size: 14px;
+    color: var(--grey-600);
+  }
+
+  #panel-how-to-play .scrollbar {
+    max-height: 500px;
+    padding: 1rem 0;
+  }
+
+  #panel-how-to-play .row {
+    margin-bottom: 0;
+  }
+
+  #panel-how-to-play .game-premise {
+    color: var(--grey-600);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  #panel-how-to-play .row.how-to-play-title {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    font-size: 18px;
+    color: black;
+  }
+
+  #panel-how-to-play .control-text {
+    display: flex;
+    align-items: center;
+  }
+
+  #panel-how-to-play img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  /* ====================== */
+  /* = Panel Leaderboards = */
+  /* ====================== */
+  #panel-leaderboards {
+    width: 680px;
+  }
+
+  .lb-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .lb-tabs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .lb-level-tab {
+    padding: 8px 10px;
+    font-size: 10px;
+    border: 2px solid #222;
+    border-radius: 8px;
+    background: var(--grey-400);
+    color: #333;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .lb-level-tab.active {
+    background: var(--blue-900);
+    color: #fff;
+  }
+
+  .lb-status-badge {
+    font-size: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 2px solid #111;
+  }
+
+  .lb-status-badge.online {
+    background: #d4f8e8;
+    color: #0b6e41;
+  }
+
+  .lb-status-badge.offline {
+    background: #ffe3e8;
+    color: #9e1c3b;
+  }
+
+  #panel-leaderboards .leaderboard-note {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--grey-700);
+  }
+
+  .leaderboard-header {
+    font-size: 13px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--grey-500);
+    margin-bottom: 10px;
+  }
+
+  .leaderboard-scrollable {
+    max-height: 310px;
+    margin-bottom: 16px;
+  }
+
+  .leaderboard-item {
+    font-size: 13px;
+    padding: 10px 0.5rem;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: var(--grey-400);
+    align-items: center;
+  }
+
+  .leaderboard-item.top-1 {
+    background: #fff3bf;
+    border: 2px solid #f59f00;
+  }
+
+  .leaderboard-item.top-2 {
+    background: #f1f3f5;
+    border: 2px solid #868e96;
+  }
+
+  .leaderboard-item.top-3 {
+    background: #ffe8cc;
+    border: 2px solid #d9480f;
+  }
+
+  .leaderboard-empty {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--grey-700);
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .your-own-score::after {
+    content: 'Você';
+    color: white;
+    background-color: var(--blue-800);
+    padding: 0.25rem 0.45rem;
+    border-radius: 4px;
+    margin-left: 0.5rem;
+    font-size: 10px;
+  }
+
+  /* ==================== */
+  /* = Panel Your Score = */
+  /* ==================== */
+  .summary > span:first-of-type {
+    color: var(--grey-700);
+    font-weight: normal;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .summary > span:last-of-type {
+    color: var(--grey-700);
+    font-weight: normal;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .summary-trick {
+    font-size: 14px;
+  }
+
+  .summary-trick-combo {
+    font-size: 10px;
+    color: var(--grey-600);
+  }
+
+  .summary.summary-total {
+    margin-top: 1.5rem;
+  }
+
+  .summary.summary-total > span {
+    color: black;
+    font-size: 24px;
+    font-weight: bolder;
+  }
+
+  .summary-rank {
+    margin-top: 2.2rem;
+    margin-bottom: 2.2rem;
+    line-height: 20px;
+  }
+
+  .summary-rank > span {
+    text-align: center !important;
+    color: var(--grey-700);
+    font-size: 13px;
+  }
+
+  #your-score-rank-value {
+    color: var(--blue-900);
+    font-weight: bolder;
+  }
+
+  .submit-score button {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .play-again {
+    margin-bottom: 0;
+  }
+
+  .submit-score-info {
+    margin-top: 1rem;
+    font-size: 10px;
+    padding-top: 1rem;
+    color: var(--grey-600);
+    line-height: 1.5;
+    border-top: 2px solid var(--grey-500);
+  }
+
+  .submit-score-offline-info {
+    font-size: 10px;
+    color: var(--grey-700);
+    line-height: 1.5;
+  }
+
+  /* ================== */
+  /* = Panel Settings = */
+  /* ================== */
+  #panel-settings {
+    width: 600px;
+    font-size: 10px;
+  }
+
+  .settings-resolution-radios {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ================= */
+  /* = Panel Credits = */
+  /* ================= */
+  #panel-credits {
+    width: 600px;
+    line-height: 1.5;
+    color: var(--grey-700);
+  }
+
+  #panel-credits .credits-scrollable {
+    max-height: 400px;
+    padding: 1rem 0;
+    font-size: 12px;
+  }
+
+  #panel-credits .credits-title {
+    font-weight: bolder;
+    font-size: 16px;
+    color: black;
+  }
+
+  /* ============================================= */
+  /* = MOBILE 16:9 & LARGER MENU / HUD BUTTONS     = */
+  /* ============================================= */
+  .game-ui {
+    width: 1280px;
+    height: 720px;
+    aspect-ratio: 16 / 9;
+    touch-action: none;
+    overflow: hidden;
+  }
+
+  .btn {
+    min-height: 60px;
+    height: auto;
+    padding: 14px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+    border-width: 3px;
+    touch-action: manipulation;
+  }
+
+  .btn-secondary {
+    min-height: 56px;
+    height: auto;
+    padding: 12px 18px;
+    font-size: 14px;
+    background-color: var(--grey-400);
+    border: 2px solid var(--grey-600);
+    border-radius: 12px;
+  }
+
+  .btn-secondary:active,
+  .btn-default:active,
+  .btn-primary:active,
+  .btn-gold:active {
+    transform: scale(0.96);
+  }
+
+  .btn-secondary i {
+    font-size: 26px;
+    margin-right: 0.4rem;
+  }
+
+  .submit-score button {
+    min-height: 60px;
+    height: auto;
+    font-size: 15px;
+  }
+
+  .form-text-input {
+    height: 62px;
+    font-size: 18px;
+    padding: 10px 14px;
+  }
+
+  .form-group .floating-label {
+    font-size: 16px;
+    padding: 20px 12px;
+  }
+
+  [type="radio"]:not(:checked) + span,
+  [type="radio"]:checked + span {
+    height: 46px;
+    line-height: 46px;
+    font-size: 15px;
+    padding-left: 48px;
+  }
+
+  [type="radio"] + span:before,
+  [type="radio"] + span:after {
+    width: 30px;
+    height: 30px;
+    margin: 6px;
+  }
+
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 6px;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    height: 32px;
+    width: 32px;
+    margin-top: -10px;
+  }
+
+  input[type=range]::-moz-range-track {
+    height: 12px;
+    border-radius: 6px;
+  }
+
+  input[type=range]::-moz-range-thumb {
+    height: 32px;
+    width: 32px;
+  }
+
+  /* Botões Grandes de Pausa, Placar e Como Jogar no topo */
+  #pause-game-icon,
+  #how-to-play-icon,
+  #leaderboard-hud-icon {
+    position: absolute;
+    top: 16px;
+    bottom: auto;
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    color: #ffffff;
+    background: rgba(1, 37, 110, 0.85);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+    z-index: 60;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+
+  #pause-game-icon { right: 230px; }
+  #leaderboard-hud-icon {
+    right: 322px;
+    background: rgba(180, 125, 0, 0.9);
+    border-color: #ffe066;
+    color: #fff9db;
+  }
+  #how-to-play-icon { left: 230px; }
+
+  #pause-game-icon:active,
+  #how-to-play-icon:active,
+  #leaderboard-hud-icon:active {
+    transform: scale(0.92);
+  }
+
+  .game-ui-item.distance { left: 24px; top: 18px; }
+  .game-ui-item.combo { top: 18px; }
+  .game-ui-item.score { right: 24px; top: 18px; }
+  .game-ui-item .label { font-size: 14px; }
+  .game-ui-item .value { font-size: 24px; }
+
+  .panel {
+    z-index: 120;
+    padding: 3.4rem 1.4rem 1.4rem;
+    border-radius: 14px;
+  }
+
+  #panel-pause-menu { width: 600px; }
+  #panel-pause-menu .row { margin-bottom: 12px; }
+  #panel-select-level { width: 880px; height: 640px; }
+  #panel-select-level .level-item { padding: 0.8rem; border-width: 3px; }
+</style>
+
+<div class="game-ui">
+
+  <!----------------->
+  <!-- GAME UI HUD -->
+  <!----------------->
+  <div class="game-ui-item distance">
+    <div class="label">Presentes</div>
+    <div class="value" id="hud-distance">0x</div>
+  </div>
+  <div class="game-ui-item combo">
+    <div class="label">Combo</div>
+    <div class="value" id="hud-combo">-</div>
+  </div>
+  <div class="game-ui-item score">
+    <div class="label">Pontuação</div>
+    <div class="value" id="hud-score">0</div>
+  </div>
+
+  <div id="unsupported-browser-notice" class="hidden">Este jogo ainda não foi totalmente otimizado para este navegador. Caso fique lento, tente usar Chrome ou Edge.</div>
+
+  <!-- BOTÕES DE AÇÃO NO TOPO DO HUD -->
+  <i class="material-icons hidden" id="how-to-play-icon" title="Como Jogar">help_outline</i>
+  <i class="material-icons hidden" id="leaderboard-hud-icon" title="Placar de Líderes">emoji_events</i>
+  <i class="material-icons hidden" id="pause-game-icon" title="Pausar">pause_circle_outline</i>
+
+  <!--------------------------------->
+  <!-- PANEL PLAYER NAME (PREGAME) -->
+  <!--------------------------------->
+  <div class="panel hidden" id="panel-player-name">
+    <div class="panel-title">Antes de Começar</div>
+    <div class="pregame-subtitle">
+      Digite seu nome ou apelido para entrar no placar online em tempo real com todos os jogadores!
+    </div>
+    <div class="row">
+      <div class="col col-12">
+        <div class="form-group" style="margin-bottom: 10px;">
+          <input id="pregame-username" class="form-text-input" name="pregame-username" value="" maxlength="18" type="text" autocomplete="off" onkeyup="this.setAttribute('value', this.value)">
+          <label for="pregame-username" class="floating-label">Seu nome no ranking</label>
+        </div>
+      </div>
+    </div>
+    <div id="pregame-name-error" class="pregame-error hidden"></div>
+    <div class="row" style="margin-bottom: 12px;">
+      <div class="col col-12">
+        <button type="button" class="col col-12 btn btn-primary" id="btn-start-game">
+          <i class="material-icons">play_arrow</i>
+          <span>Começar Partida</span>
+        </button>
+      </div>
+    </div>
+    <div class="row last">
+      <div class="col col-12">
+        <button type="button" class="col col-12 btn btn-gold" id="btn-pregame-leaderboards">
+          <i class="material-icons">emoji_events</i>
+          <span>Placar de Líderes</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!---------------------->
+  <!-- PANEL PAUSE MENU -->
+  <!---------------------->
+  <div class="panel hidden" id="panel-pause-menu">
+    <div class="panel-title">Menu de Pausa</div>
+    <div class="row">
+      <button class="col col-12 btn btn-primary" id="btn-resume-game">Continuar Nível</button>
+    </div>
+    <div class="row">
+      <button class="col col-12 btn btn-gold" id="btn-goto-leaderboards">
+        <i class="material-icons">emoji_events</i>
+        <span>Placar de Líderes</span>
+      </button>
+    </div>
+    <div class="row">
+      <button class="col col-12 btn btn-default" id="btn-goto-select-level">Selecionar Nível</button>
+    </div>
+    <div class="row">
+      <button class="col col-12 btn btn-default" id="btn-change-player-name">Alterar Meu Nome</button>
+    </div>
+    <div class="row">
+      <button class="col col-12 btn btn-default" id="btn-goto-how-to-play">Como Jogar?</button>
+    </div>
+    <div class="row">
+      <button class="col col-12 btn btn-default" id="btn-goto-settings">Configurações</button>
+    </div>
+    <div class="row last">
+      <button class="col col-12 btn btn-default" id="btn-goto-credits">Créditos</button>
+    </div>
+  </div>
+
+  <!------------------------>
+  <!-- PANEL SELECT LEVEL -->
+  <!------------------------>
+  <div class="panel hidden" id="panel-select-level">
+    <div class="panel-title">Selecionar Nível</div>
+
+    <div class="select-level-scrollable scrollbar" id="select-level-item-container">
+
+      <div class="level-item">
+        <span class="level-item-overlay" id="level_001"></span>
+        <div class="level-number">Nível 001</div>
+        <div class="level-name">Quintal do Papai Noel</div>
+        <div class="level-thumbnail" style="background-image: url('assets/img/thumbnails/level_001_santas_backyard.png')"></div>
+      </div>
+
+      <div class="level-item">
+        <span class="level-item-overlay" id="level_002"></span>
+        <div class="level-number">Nível 002</div>
+        <div class="level-name">Montanha-Russa</div>
+        <div class="level-thumbnail" style="background-image: url('assets/img/thumbnails/level_002_the_rollercoaster.png')"></div>
+      </div>
+
+      <div class="level-item">
+        <span class="level-item-overlay" id="level_003"></span>
+        <div class="level-number">Nível 003</div>
+        <div class="level-name">Construindo Pontes</div>
+        <div class="level-thumbnail" style="background-image: url('assets/img/thumbnails/level_003_building_bridges.png')"></div>
+      </div>
+
+      <div class="level-item">
+        <span class="level-item-overlay" id="level_004"></span>
+        <div class="level-number">Nível 004</div>
+        <div class="level-name">Estradas Rochosas</div>
+        <div class="level-thumbnail" style="background-image: url('assets/img/thumbnails/level_004_rocky_roads.png')"></div>
+      </div>
+
+      <div class="level-item">
+        <span class="level-item-overlay" id="level_005"></span>
+        <div class="level-number">Nível 005</div>
+        <div class="level-name">Missão Impossível</div>
+        <div class="level-thumbnail"></div>
+      </div>
+
+    </div>
+    <!-- BACK-->
+    <div class="row last">
+      <div class="col col-12 flex-center">
+        <button class="btn btn-secondary" id="btn-goto-pause-menu">
+          <i class="material-icons">chevron_left</i>
+          <span>Voltar ao menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!----------------------->
+  <!-- PANEL HOW TO PLAY -->
+  <!----------------------->
+  <div class="panel hidden" id="panel-how-to-play">
+    <div class="panel-title">Como Jogar</div>
+    <div class="scrollbar">
+      <span class="row how-to-play-title"><span class="col col-12">História</span></span>
+      <span class="row game-premise"><span class="col col-12">Os ajudantes do Papai Noel perderam todos os presentes das crianças! Por sorte, o Papai Noel é um snowboarder profissional e consegue recuperá-los enquanto manda manobras radicais.</span></span>
+      <span class="row how-to-play-title"><span class="col col-12">Controles no Teclado</span></span>
+      <span class="row">
+        <span class="col col-4 flex-center control-img">
+          <img class="img-center" src="assets/img/controls/Arrow_Up_Key_Light.png" alt="keyboard arrow up key">
+        </span>
+        <span class="col col-8 control-text">Pular (segure para pular mais alto) — também funciona com W</span>
+      </span>
+      <span class="row">
+        <span class="col col-4 flex-center control-img">
+          <img src="assets/img/controls/Arrow_Left_Key_Light.png" alt="keyboard arrow left key">
+          <img src="assets/img/controls/Arrow_Right_Key_Light.png" alt="keyboard arrow right key">
+        </span>
+        <span class="col col-8 control-text">Equilibrar e fazer manobras (frontflip, backflip) — também com A / D</span>
+      </span>
+      <span class="row">
+        <span class="col col-4 flex-center control-img">
+          <img class="img-center" src="assets/img/controls/Arrow_Down_Key_Light.png" alt="keyboard arrow down key">
+        </span>
+        <span class="col col-8 control-text">Centralizar o corpo — também com S</span>
+      </span>
+      <span class="row">
+        <span class="col col-4 flex-center control-img">
+          <img src="assets/img/controls/Space_Key_Light.png" alt="keyboard space key">
+          <img src="assets/img/controls/Esc_Key_Light.png" alt="keyboard escape key">
+        </span>
+        <span class="col col-8 control-text">Pausar / Despausar</span>
+      </span>
+      <span class="row how-to-play-title"><span class="col col-12">Controles no Celular (16:9)</span></span>
+      <span class="row" style="margin-bottom: 12px;">
+        <span class="col col-4 flex-center control-img">
+          <img class="img-center" src="assets/img/controls/Gesture_Swipe_Up.png" alt="botão pular">
+        </span>
+        <span class="col col-8 control-text">Toque no botão grande PULAR (canto inferior direito) para saltar</span>
+      </span>
+      <span class="row" style="margin-bottom: 12px;">
+        <span class="col col-4 flex-center control-img">
+          <img src="assets/img/controls/Gesture_Swipe_Left.png" alt="girar esquerda">
+          <img src="assets/img/controls/Gesture_Swipe_Right.png" alt="girar direita">
+        </span>
+        <span class="col col-8 control-text">Segure GIRAR ↺ ou GIRAR ↻ (canto inferior esquerdo) para fazer manobras no ar</span>
+      </span>
+      <span class="row">
+        <span class="col col-4 flex-center control-img">
+          <img class="img-center" src="assets/img/controls/Arrow_Down_Key_Light.png" alt="firmar">
+        </span>
+        <span class="col col-8 control-text">Toque em FIRMAR acima do salto para estabilizar a prancha ao pousar</span>
+      </span>
+      <span class="row how-to-play-title"><span class="col col-12">Sistema de Combo</span></span>
+      <span class="row game-premise"><span class="col col-12">Após cada manobra (backflip, frontflip), você tem alguns segundos para emendar a próxima e ganhar pontos extras.
+        O contador de combo zera se você ficar no chão por muito tempo. Se você bater, perde os pontos do combo atual.
+        Os pontos são somados quando o tempo do combo acaba ou ao cruzar a linha de chegada.
+      </span></span>
+    </div>
+
+    <!-- BACK-->
+    <div class="row last">
+      <div class="col col-12 flex-center">
+        <button class="btn btn-secondary" id="btn-goto-pause-menu">
+          <i class="material-icons">chevron_left</i>
+          <span>Voltar ao menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!------------------------>
+  <!-- PANEL LEADERBOARDS -->
+  <!------------------------>
+  <div class="panel hidden" id="panel-leaderboards">
+    <div class="panel-title">Placar de Líderes</div>
+
+    <div class="lb-topbar">
+      <div class="lb-tabs">
+        <button type="button" class="lb-level-tab active" data-level="level_001">Nível 1</button>
+        <button type="button" class="lb-level-tab" data-level="level_002">Nível 2</button>
+        <button type="button" class="lb-level-tab" data-level="level_003">Nível 3</button>
+        <button type="button" class="lb-level-tab" data-level="level_004">Nível 4</button>
+      </div>
+      <span id="leaderboard-live-badge" class="lb-status-badge online">● AO VIVO</span>
+    </div>
+
+    <div class="row" style="margin-bottom: 10px;">
+      <div class="col col-12 leaderboard-note hidden">
+        Sem conexão com o servidor no momento. Exibindo seus recordes salvos localmente.
+      </div>
+    </div>
+
+    <div class="row leaderboard-header">
+      <span class="col col-2 bolder leaderboard">#</span>
+      <span class="col col-7 bolder leaderboard">Jogador</span>
+      <span class="col col-3 bolder leaderboard flex-right">Pontos</span>
+    </div>
+
+    <template id="leaderboard-item-template">
+      <div class="row leaderboard-item">
+        <span class="col col-2" id="leaderboard-item-rank">1º</span>
+        <span class="col col-7" id="leaderboard-item-username">Jogador</span>
+        <span class="col col-3 flex-right" id="leaderboard-item-score">0</span>
+      </div>
+    </template>
+
+    <div class="leaderboard-scrollable scrollbar" id="leaderboard-item-container"></div>
+
+    <!-- BACK-->
+    <div class="row last">
+      <div class="col col-12 flex-center">
+        <button class="btn btn-secondary" id="btn-leaderboards-back">
+          <i class="material-icons">chevron_left</i>
+          <span>Voltar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-------------------->
+  <!-- PANEL SETTINGS -->
+  <!-------------------->
+  <div class="panel hidden" id="panel-settings">
+    <div class="panel-title">Configurações</div>
+    <form action="#" name="settings-form" id="settings-form">
+      <div class="row">
+        <span class="col col-3 settings-name">Resolução</span>
+        <span class="col col-9 settings-resolution-radios">
+          <label>
+            <input class="with-gap" name="resolution" type="radio" value="0.5"/>
+            <span>640x360</span>
+          </label>
+          <label>
+            <input class="with-gap" name="resolution" type="radio" value="0.75"/>
+            <span>960x540</span>
+          </label>
+          <label>
+            <input class="with-gap" name="resolution" type="radio" value="1" checked/>
+            <span>1280x720</span>
+          </label>
+        </span>
+      </div>
+      <div class="row">
+        <span class="col col-3 settings-name">Volume Música</span>
+        <span class="col col-9">
+          <div class="range-field">
+            <input type="range" id="volumeMusic" name="volumeMusic" min="0" max="100" value="80"/>
+          </div>
+        </span>
+      </div>
+      <div class="row">
+        <span class="col col-3 settings-name">Volume Efeitos</span>
+        <span class="col col-9">
+          <div class="range-field">
+            <input type="range" id="volumeSfx" name="volumeSfx" min="0" max="100" value="80"/>
+          </div>
+        </span>
+      </div>
+      <div class="row">
+        <div class="col col-12 flex-center">
+          <button type="submit" class="btn btn-primary btn-save-settings" id="btn-save-settings">Salvar Configurações</button>
+        </div>
+      </div>
+    </form>
+    <div class="row last">
+      <div class="col col-12 flex-center">
+        <button class="btn btn-secondary" id="btn-goto-pause-menu">
+          <i class="material-icons">chevron_left</i>
+          <span>Voltar ao menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!------------------->
+  <!-- PANEL CREDITS -->
+  <!------------------->
+  <div class="panel hidden" id="panel-credits">
+    <div class="panel-title">Créditos</div>
+
+    <div class="credits-scrollable scrollbar">
+      <span class="row credits-title" style="margin-top: 1rem;"><span class="col col-12 flex-center">Criadores</span></span>
+      <span class="row" style="margin-top: 1.5rem;">
+        <span class="col col-12 flex-center credits-name" style="color: black; font-size: 16px; text-align: center; line-height: 2.2;">Davi<br>João<br>Delas rsrs<br>Victor</span>
+      </span>
+
+      <span class="row credits-title" style="margin-top: 2rem;"><span class="col col-12 flex-center">Sobre o Jogo</span></span>
+      <span class="row"><span class="col col-12" style="text-align: center;">Aventura de Natal - Snowboard</span></span>
+    </div>
+    <div class="row last">
+      <div class="col col-12 flex-center">
+        <button class="btn btn-secondary" id="btn-goto-pause-menu">
+          <i class="material-icons">chevron_left</i>
+          <span>Voltar ao menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!---------------------->
+  <!-- PANEL YOUR SCORE -->
+  <!---------------------->
+  <div class="panel hidden" id="panel-your-score">
+    <div class="panel-title">Sua Pontuação</div>
+    <div class="row summary summary-distance">
+      <span class="col col-8">Distância percorrida</span>
+      <span class="col col-4" id="your-score-distance">1150m</span>
+    </div>
+    <div class="row summary summary-presents">
+      <span class="col col-8">Presentes coletados</span>
+      <span class="col col-4" id="your-score-coins">87x100</span>
+    </div>
+    <div class="row summary summary-trick">
+      <span class="col col-8">
+        <span>Pontos de manobras</span>
+        <span class="summary-trick-combo">(Melhor Combo: <span id="your-score-best-combo">3200</span>)</span>
+      </span>
+      <span class="col col-4" id="your-score-trick-score">3400</span>
+    </div>
+    <div class="row summary summary-bonus">
+      <span class="col col-8">Pontos bônus</span>
+      <span class="col col-4" id="your-score-bonus">0</span>
+    </div>
+    <div class="row summary summary-total">
+      <span class="col col-8">Total</span>
+      <span class="col col-4" id="your-score-total">6570</span>
+    </div>
+
+    <div class="row summary summary-rank">
+      <span class="col col-12">Você está em <span id="your-score-rank-value">-/-</span> no placar deste nível!</span>
+    </div>
+
+    <!-- SUBMIT SCORE (FALLBACK CASO ENTRE SEM NOME) -->
+    <div class="submit-score hidden">
+      <div class="row submit-score-info"><span class="col col-12">Digite seu nome abaixo para registrar sua pontuação no ranking global.</span></div>
+      <div class="row submit-score-offline-info hidden"><span class="col col-12">Sem conexão no momento. Sua pontuação foi salva localmente.</span></div>
+      <div class="row" id="your-score-name-form">
+        <div class="col col-8">
+          <div class="form-group">
+            <input id="username" class="form-text-input" name="username" value="" maxlength="18" type="text" autocomplete="off" onkeyup="this.setAttribute('value', this.value)">
+            <label for="username" class="floating-label">Seu nome</label>
+          </div>
+        </div>
+        <button class="col col-4 btn btn-primary" id="btn-score-submit">Enviar</button>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD + BACK / REPLAY -->
+    <div class="row" style="margin-bottom: 12px;">
+      <div class="col col-12">
+        <button class="col col-12 btn btn-gold" id="btn-score-leaderboards">
+          <i class="material-icons">emoji_events</i>
+          <span>Ver Placar de Líderes</span>
+        </button>
+      </div>
+    </div>
+    <div class="row play-again">
+      <div class="col col-12" style="display: flex; gap: 10px;">
+        <button class="col col-6 btn btn-secondary" id="btn-goto-select-level">
+          <i class="material-icons">chevron_left</i>
+          <span>Selecionar Nível</span>
+        </button>
+        <button class="col col-6 btn btn-secondary" id="btn-play-again">
+          <i class="material-icons">replay</i>
+          <span>Jogar Novamente</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

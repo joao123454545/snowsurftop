@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "leaderboards": {
+      "$level": {
+        ".read": true,
+        ".indexOn": ["total"],
+        "$playerId": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['userName', 'total', 'level']) && newData.child('userName').isString() && newData.child('userName').val().length >= 2 && newData.child('userName').val().length <= 18 && newData.child('total').isNumber() && newData.child('total').val() >= 0"
+        }
+      }
+    },
+    "players": {
+      "$playerId": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }}

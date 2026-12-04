@@ -1,0 +1,49 @@
+{
+  "name": "snowboarding-game",
+  "version": "1.1.1",
+  "description": "A physics based snowboarding game.",
+  "main": "index.js",
+  "scripts": {
+    "start": "webpack serve --config webpack/webpack.dev.js",
+    "build": "rimraf dist && webpack --config webpack/webpack.prod.js",
+    "bundle": "npm run build",
+    "serve": "node server/server.js",
+    "server": "node server/server.js",
+    "pages-predeploy": "npm run build",
+    "pages-deploy": "gh-pages -d ./dist"
+  },
+  "keywords": [
+    "box2d",
+    "physics",
+    "snowboard",
+    "game",
+    "fun",
+    "2d",
+    "phaser"
+  ],
+  "author": "Andreas Schoch",
+  "license": "MIT",
+  "devDependencies": {
+    "copy-webpack-plugin": "^11.0.0",
+    "dotenv-webpack": "^8.0.1",
+    "gh-pages": "^4.0.0",
+    "html-webpack-plugin": "^5.5.0",
+    "rimraf": "^3.0.2",
+    "serve": "^14.1.2",
+    "ts-loader": "^9.4.1",
+    "typescript": "^4.9.3",
+    "webpack": "^5.75.0",
+    "webpack-bundle-analyzer": "^4.7.0",
+    "webpack-cli": "^5.0.0",
+    "webpack-dev-server": "^4.11.1",
+    "webpack-merge": "^5.8.0"
+  },
+  "dependencies": {
+    "@box2d/core": "^0.10.0",
+    "express": "^4.18.2",
+    "firebase": "^9.15.0",
+    "gamestats.js": "^1.0.4",
+    "phaser": "^3.60.0-beta.17",
+    "phaser3-rex-plugins": "^1.1.77"
+  }
+}
