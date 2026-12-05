@@ -250,8 +250,9 @@ export default class GameUIScene extends Ph.Scene {
     await leaderboardService.setPlayerName(rawValue);
     sessionStorage.setItem(SESSION_NAME_CONFIRMED_KEY, '1');
 
-    if (this.sound.context && this.sound.context.state === 'suspended') {
-      this.sound.context.resume().catch(() => {});
+    const soundManager = this.sound as Ph.Sound.WebAudioSoundManager;
+    if (soundManager.context && soundManager.context.state === 'suspended') {
+      soundManager.context.resume().catch(() => {});
     }
     if (this.music && !this.music.isPlaying && !this.crashed && !this.finished) {
       try { this.music.play(); } catch (_) {}
